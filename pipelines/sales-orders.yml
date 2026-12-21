@@ -1,0 +1,35 @@
+# Pipeline `sales-orders`: the schema of the table `orders` and how the files of the bucket are
+# loaded into it. Fill in `columns`, then run the `provision_resources` workflow.
+#
+# The data product owns this file: `create_data_product` never overwrites it. The name, the
+# bucket, the table and the uploaders of the pipeline are set in the platform config, which
+# also writes `data_product_definition.yml`: do not edit that file here.
+
+# Required. One entry per column of the table, in the order of the columns of the files (CSV).
+# Nested and repeated columns are not supported.
+# - name: letters, digits and underscores
+#   type: one of BIGNUMERIC, BOOL, BOOLEAN, BYTES, DATE, DATETIME, FLOAT, FLOAT64, GEOGRAPHY, INT64, INTEGER, JSON, NUMERIC, STRING, TIME, TIMESTAMP
+#   mode: NULLABLE (default) or REQUIRED
+#   description: optional
+columns: []
+
+file_format: CSV  # CSV | JSON | AVRO | PARQUET | ORC
+
+# Files to load, relative to the bucket. `*` matches any characters, `/` included.
+file_path: "*"
+
+# APPEND adds the rows of each new or changed file; MIRROR makes the table match the files.
+write_disposition: APPEND  # APPEND | MIRROR
+
+# Rows that cannot be parsed before a file is rejected
+max_bad_records: 0
+ignore_unknown_values: false
+
+# Only for `file_format: CSV` (the values below are the defaults)
+# csv_options:
+#   field_delimiter: ","
+#   skip_leading_rows: 0
+#   quote: '"'
+#   allow_quoted_newlines: false
+#   allow_jagged_rows: false
+#   encoding: UTF8  # UTF8 | ISO_8859_1 | UTF16BE | UTF16LE | UTF32BE | UTF32LE
