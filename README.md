@@ -1,2 +1,1 @@
-# slfl
-Repository for slfl data product
+README file for the token rotation branch.
