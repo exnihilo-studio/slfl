@@ -11,7 +11,23 @@
 #   type: one of BIGNUMERIC, BOOL, BOOLEAN, BYTES, DATE, DATETIME, FLOAT, FLOAT64, GEOGRAPHY, INT64, INTEGER, JSON, NUMERIC, STRING, TIME, TIMESTAMP
 #   mode: NULLABLE (default) or REQUIRED
 #   description: optional
-columns: []
+columns:
+  - name: order_id
+    type: STRING
+    mode: REQUIRED
+    description: Unique identifier for the order
+  - name: customer_id
+    type: STRING
+    mode: REQUIRED
+    description: Unique identifier for the customer
+  - name: order_date
+    type: DATE
+    mode: REQUIRED
+    description: Date when the order was placed
+  - name: total_amount
+    type: NUMERIC
+    mode: REQUIRED
+    description: Total amount of the order
 
 file_format: CSV  # CSV | JSON | AVRO | PARQUET | ORC
 
@@ -26,10 +42,10 @@ max_bad_records: 0
 ignore_unknown_values: false
 
 # Only for `file_format: CSV` (the values below are the defaults)
-# csv_options:
-#   field_delimiter: ","
-#   skip_leading_rows: 0
-#   quote: '"'
-#   allow_quoted_newlines: false
-#   allow_jagged_rows: false
-#   encoding: UTF8  # UTF8 | ISO_8859_1 | UTF16BE | UTF16LE | UTF32BE | UTF32LE
+csv_options:
+  field_delimiter: ","
+  skip_leading_rows: 0
+  quote: '"'
+  allow_quoted_newlines: false
+  allow_jagged_rows: false
+  encoding: UTF8  # UTF8 | ISO_8859_1 | UTF16BE | UTF16LE | UTF32BE | UTF32LE
