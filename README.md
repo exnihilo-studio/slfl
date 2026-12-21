@@ -16,7 +16,7 @@ account.
 
 | What | Where | Who edits it |
 |---|---|---|
-| Pipeline name, table name, bucket name, uploaders | the `create_data_product` config of your platform repository | the platform team, then run `create_data_product` again |
+| Pipeline name, table name, bucket name, uploaders | the `create_data_product` config of your platform repository | you or the platform team, then run `create_data_product` again |
 | Columns, file format, file path, load options | `pipelines/<pipeline>.yml` in this repository | you |
 | `data_product_definition.yml` and this README | this repository | nobody: `create_data_product` rewrites them |
 
