@@ -2,14 +2,16 @@
 # Add or change a pipeline (name, table, bucket, uploaders) in the platform config.
 # Columns, file format and load options are in `pipelines/<name>.yml`.
 type: event_driven
+
 name: Sales Files
 short_name: slfl
 description: Files dropped by the sales systems
 github_maintainer_team_slug: exnihilo-team
 team_google_group: data_team@adamdataservices.com
 github_repo_visibility: public
-#pipelines:
-#- name: sales-orders
-#  table_name: orders
-#  uploaders:
-#  - serviceAccount:event-driven-pipeline-test@alloydb-test-project-517616.iam.gserviceaccount.com
+
+pipelines:
+  - name: sales-orders
+    table_name: orders
+    uploaders:
+      - serviceAccount:event-driven-pipeline-test@alloydb-test-project-517616.iam.gserviceaccount.com

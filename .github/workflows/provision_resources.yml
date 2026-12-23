@@ -14,7 +14,7 @@ permissions:
 
 env:
   GENESIS_ACTION_VERSION: v0.18.0
-  GENESIS_VERSION: v0.23.0-feat-event-driven-pipeline.8
+  GENESIS_VERSION: v0.23.0
 
 jobs:
 
